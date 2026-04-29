@@ -20,3 +20,24 @@ TEST(GuesserTest, smoke_test)
   Guesser object("Secret");
   ASSERT_EQ( 1+1, 2 );
 }
+
+TEST(GuesserTest, one)
+{
+  Guesser my_guesser;
+  unsigned int actual = my_guesser.distance("abcdefghijklmnop");
+  ASSERT_EQ(16,actual);
+}
+
+TEST(GuesserTest, two)
+{
+ Guesser my_guesser;
+ int actual = my_guesser.guesser("Telephone");
+ ASSERT_EQ(5,actual);
+}
+
+TEST(GuesserTest, three)
+{
+  Guesser my_guesser;
+  bool actual = my_guesser.match(" ");
+  ASSERT_TRUE(actual);
+}
